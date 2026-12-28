@@ -39,6 +39,18 @@ request 200 /advancements/awards
 request 200 /advancements/adventures
 request 200 /advancements/meritBadges
 request 200 /advancements/ssElectives
+request 200 /advancements/v2/ranks
+request 200 /advancements/v2/meritBadges
+request 200 /advancements/v2/adventures
+
+# requirements, for entries that have many of them
+request 200 /advancements/adventures/196/requirements
+request 200 /advancements/awards/162/requirements
+request 200 /advancements/meritBadges/95/requirements
+## unknown IDs
+request 404 /advancements/adventures/999999/requirements
+request 404 /advancements/awards/999999/requirements
+request 404 /advancements/meritBadges/999999/requirements
 
 # advancements/v2/ranks. Rank 1 is Scout; the others cover fields it leaves
 # empty: Tiger (8) has adventures, Ordinary (16) has electives.
@@ -51,6 +63,24 @@ request 404 /advancements/v2/ranks/99999
 
 # data lookups
 request 200 /lookups/address/countries
+for lookup in \
+	advancements/activityCategories \
+	advancements/activityCollaborativeOrganizations \
+	advancements/akelaMeritBadges \
+	advancements/calendarEventTypes \
+	advancements/positions \
+	advancements/swimmingClassification \
+	advancements/unitTimezone \
+	advancements/youthLeadershipPositions \
+	communications/communicationTypes \
+	communications/mobilePhoneCarrier \
+	communications/phoneCountryCodes \
+	person/grades \
+	person/positions \
+	person/relationshipTypes \
+	registrations/renewalOptoutReasons; do
+	request 200 "/lookups/${lookup}"
+done
 
 if [ "$failures" -gt 0 ]; then
 	echo "${failures} public request(s) did not return the expected status." >&2
