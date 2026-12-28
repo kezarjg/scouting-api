@@ -1752,10 +1752,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
+                description: The success response has not been observed.
         "401":
           description: Unauthorized
           content:
@@ -2042,8 +2039,8 @@ paths:
     post:
       tags:
         - advancements
-      summary: Get or add advancement comments
-      description: Retrieves or adds comments for a user's advancement
+      summary: Get advancement comments
+      description: Returns comments on a youth's advancement. Despite being a POST, it only reads; comments are added through a separate endpoint
       operationId: getAdvancementComments
       security:
         - BearerAuth: []
@@ -2087,10 +2084,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
+                description: The success response has not been observed.
         "401":
           description: Unauthorized
           content:
@@ -2117,17 +2111,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActivityApprovalRequest"
+              $ref: "#/components/schemas/ActivityDeclineRequest"
       responses:
         "200":
           description: Activity declined successfully
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
+                description: The success response has not been observed.
         "401":
           description: Unauthorized
           content:
@@ -2154,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecordAdvancementRequest"
+              $ref: "#/components/schemas/RecordRanksRequest"
       responses:
         "200":
           description: Rank recorded successfully
@@ -2188,7 +2179,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecordAdvancementRequest"
+              $ref: "#/components/schemas/RecordMeritBadgesRequest"
       responses:
         "200":
           description: Merit badge recorded successfully
@@ -2222,7 +2213,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecordAdvancementRequest"
+              $ref: "#/components/schemas/RecordAwardsRequest"
       responses:
         "200":
           description: Award recorded successfully
@@ -2256,7 +2247,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecordAdvancementRequest"
+              $ref: "#/components/schemas/RecordAdventuresRequest"
       responses:
         "200":
           description: Adventure recorded successfully
@@ -2574,8 +2565,1413 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /advancements/v2/ranks:
+    get:
+      tags:
+        - advancements
+      summary: Get all ranks with their versions
+      operationId: getRanksV2
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RankDetail"
+  /advancements/v2/meritBadges:
+    get:
+      tags:
+        - advancements
+      summary: Get all merit badges with their versions
+      operationId: getMeritBadgesV2
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeritBadgesV2Response"
+  /advancements/v2/adventures:
+    get:
+      tags:
+        - advancements
+      summary: Get all adventures with their versions
+      operationId: getAdventuresV2
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdventuresV2Response"
+  /advancements/adventures/{adventureId}/requirements:
+    parameters:
+      - name: adventureId
+        in: path
+        required: true
+        description: Adventure ID
+        schema:
+          type: integer
+    get:
+      tags:
+        - advancements
+      summary: Get the requirements for an adventure
+      operationId: getAdventureRequirements
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdventureRequirementsResponse"
+        "404":
+          description: Adventure not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /advancements/awards/{awardId}/requirements:
+    parameters:
+      - name: awardId
+        in: path
+        required: true
+        description: Award ID
+        schema:
+          type: integer
+    get:
+      tags:
+        - advancements
+      summary: Get the requirements for an award
+      operationId: getAwardRequirements
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AwardRequirementsResponse"
+        "404":
+          description: Award not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /advancements/meritBadges/{meritBadgeId}/requirements:
+    parameters:
+      - name: meritBadgeId
+        in: path
+        required: true
+        description: Merit badge ID
+        schema:
+          type: integer
+    get:
+      tags:
+        - advancements
+      summary: Get the requirements for a merit badge
+      operationId: getMeritBadgeRequirements
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeritBadgeRequirementsResponse"
+        "404":
+          description: Merit badge not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /lookups/advancements/activityCategories:
+    get:
+      tags:
+        - lookups
+      summary: Get activity categories
+      operationId: getLookupAdvancementsActivityCategories
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityCategory"
+  /lookups/advancements/activityCollaborativeOrganizations:
+    get:
+      tags:
+        - lookups
+      summary: Get organizations that activities can be run with
+      operationId: getLookupAdvancementsActivityCollaborativeOrganizations
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityCollaborativeOrganization"
+  /lookups/advancements/akelaMeritBadges:
+    get:
+      tags:
+        - lookups
+      summary: Get merit badges with their Akela and Scoutbook IDs
+      operationId: getLookupAdvancementsAkelaMeritBadges
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AkelaMeritBadge"
+  /lookups/advancements/calendarEventTypes:
+    get:
+      tags:
+        - lookups
+      summary: Get calendar event types
+      operationId: getLookupAdvancementsCalendarEventTypes
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CalendarEventType"
+  /lookups/advancements/positions:
+    get:
+      tags:
+        - lookups
+      summary: Get positions, for advancement
+      operationId: getLookupAdvancementsPositions
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdvancementPosition"
+  /lookups/advancements/swimmingClassification:
+    get:
+      tags:
+        - lookups
+      summary: Get swimming classifications
+      operationId: getLookupAdvancementsSwimmingClassification
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SwimmingClassification"
+  /lookups/advancements/unitTimezone:
+    get:
+      tags:
+        - lookups
+      summary: Get unit time zones
+      operationId: getLookupAdvancementsUnitTimezone
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UnitTimezone"
+  /lookups/advancements/youthLeadershipPositions:
+    get:
+      tags:
+        - lookups
+      summary: Get youth leadership positions
+      operationId: getLookupAdvancementsYouthLeadershipPositions
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/YouthLeadershipPosition"
+  /lookups/communications/communicationTypes:
+    get:
+      tags:
+        - lookups
+      summary: Get communication types
+      operationId: getLookupCommunicationsCommunicationTypes
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CommunicationType"
+  /lookups/communications/mobilePhoneCarrier:
+    get:
+      tags:
+        - lookups
+      summary: Get mobile phone carriers
+      operationId: getLookupCommunicationsMobilePhoneCarrier
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MobilePhoneCarrier"
+  /lookups/communications/phoneCountryCodes:
+    get:
+      tags:
+        - lookups
+      summary: Get phone country codes
+      operationId: getLookupCommunicationsPhoneCountryCodes
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PhoneCountryCode"
+  /lookups/person/grades:
+    get:
+      tags:
+        - lookups
+      summary: Get school grades
+      operationId: getLookupPersonGrades
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SchoolGrade"
+  /lookups/person/positions:
+    get:
+      tags:
+        - lookups
+      summary: Get positions, for people
+      operationId: getLookupPersonPositions
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PersonPosition"
+  /lookups/person/relationshipTypes:
+    get:
+      tags:
+        - lookups
+      summary: Get relationship types
+      operationId: getLookupPersonRelationshipTypes
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RelationshipType"
+  /lookups/registrations/renewalOptoutReasons:
+    get:
+      tags:
+        - lookups
+      summary: Get renewal opt-out reasons
+      operationId: getLookupRegistrationsRenewalOptoutReasons
+      security: []
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RenewalOptOutReason"
 components:
   schemas:
+    MeritBadgesV2Response:
+      type: object
+      description: All merit badges with their published versions.
+      required:
+        - meritBadges
+      properties:
+        meritBadges:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - categoryId
+              - category
+              - bsaNumber
+              - name
+              - shortName
+              - description
+              - image
+              - eagleRequired
+              - centennial
+              - dateCreated
+              - dateDiscontinued
+              - lastUpdated
+              - adminNotes
+              - worksheetDOC
+              - worksheetPDF
+              - bsaPamphletNumber
+              - bsaPamphletEdition
+              - bsaPamphletImage
+              - bsaEmblemNumber
+              - bsaEmblemImage
+              - bsaRequirements
+              - pageURL
+              - searchKeywords
+              - sku
+              - price
+              - priceLastUpdated
+              - imageUrl50
+              - imageUrl100
+              - imageUrl200
+              - versions
+            properties:
+              id:
+                type: integer
+              categoryId:
+                type: integer
+              category:
+                type: string
+              bsaNumber:
+                type: string
+              name:
+                type: string
+              shortName:
+                type: string
+              description:
+                type: string
+              image:
+                type: string
+              eagleRequired:
+                type: boolean
+              centennial:
+                type: boolean
+              dateCreated:
+                type: string
+              dateDiscontinued:
+                type: string
+              lastUpdated:
+                type: string
+              adminNotes:
+                type: string
+              worksheetDOC:
+                type: string
+              worksheetPDF:
+                type: string
+              bsaPamphletNumber:
+                type: string
+              bsaPamphletEdition:
+                type: string
+              bsaPamphletImage:
+                type: string
+              bsaEmblemNumber:
+                type: string
+              bsaEmblemImage:
+                type: string
+              bsaRequirements:
+                type: string
+              pageURL:
+                type: string
+              searchKeywords:
+                type: string
+              sku:
+                type: string
+              price:
+                type: string
+              priceLastUpdated:
+                type: string
+              imageUrl50:
+                type: string
+              imageUrl100:
+                type: string
+              imageUrl200:
+                type: string
+              versions:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - versionId
+                    - version
+                    - versionEffectiveDt
+                    - versionExpiryDt
+                    - expiredDate
+                  properties:
+                    versionId:
+                      type: string
+                    version:
+                      type: string
+                    versionEffectiveDt:
+                      type: string
+                    versionExpiryDt:
+                      type: string
+                    expiredDate:
+                      type: string
+    AdventuresV2Response:
+      type: object
+      description: All Cub Scout adventures with their published versions.
+      required:
+        - adventures
+      properties:
+        adventures:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - rankId
+              - rank
+              - name
+              - nameShort
+              - skuName
+              - required
+              - expiryDt
+              - sortOrder
+              - sku
+              - price
+              - priceLastUpdated
+              - scoutNet
+              - bsaExternalUrlId
+              - pageUrl
+              - searchKeywords
+              - imageUrl100
+              - imageUrl200
+              - imageUrl300
+              - versions
+            properties:
+              id:
+                type: integer
+              rankId:
+                type: integer
+              rank:
+                type: string
+              name:
+                type: string
+              nameShort:
+                type: string
+              skuName:
+                type: string
+              required:
+                type: boolean
+              expiryDt:
+                type: string
+                description: Only null has been observed, so the type is a guess.
+                nullable: true
+              sortOrder:
+                type: integer
+              sku:
+                type: string
+              price:
+                type: number
+              priceLastUpdated:
+                type: string
+              scoutNet:
+                type: string
+                nullable: true
+              bsaExternalUrlId:
+                type: string
+                description: Only null has been observed, so the type is a guess.
+                nullable: true
+              pageUrl:
+                type: string
+                nullable: true
+              searchKeywords:
+                type: string
+                description: Only null has been observed, so the type is a guess.
+                nullable: true
+              imageUrl100:
+                type: string
+              imageUrl200:
+                type: string
+              imageUrl300:
+                type: string
+              versions:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - versionId
+                    - version
+                    - versionEffectiveDt
+                    - versionExpiryDt
+                    - isRequired
+                    - expiredDate
+                  properties:
+                    versionId:
+                      type: integer
+                    version:
+                      type: integer
+                    versionEffectiveDt:
+                      type: string
+                    versionExpiryDt:
+                      type: string
+                      nullable: true
+                    isRequired:
+                      type: boolean
+                    expiredDate:
+                      type: string
+                      nullable: true
+    AdventureRequirementsResponse:
+      type: object
+      description: An adventure and its requirements. The requirement list is flat.
+      required:
+        - adventureId
+        - rankId
+        - rank
+        - name
+        - nameShort
+        - skuName
+        - required
+        - sortOrder
+        - sku
+        - price
+        - priceLastUpdated
+        - scoutNet
+        - bsaExternalUrlId
+        - pageUrl
+        - searchKeywords
+        - versionId
+        - version
+        - versionEffectiveDt
+        - versionExpiryDt
+        - header
+        - footer
+        - adminNotes
+        - image
+        - imageUrl100
+        - imageUrl200
+        - imageUrl300
+        - requirements
+      properties:
+        adventureId:
+          type: integer
+        rankId:
+          type: integer
+        rank:
+          type: string
+        name:
+          type: string
+        nameShort:
+          type: string
+        skuName:
+          type: string
+        required:
+          type: boolean
+        sortOrder:
+          type: integer
+        sku:
+          type: string
+        price:
+          type: number
+        priceLastUpdated:
+          type: string
+        scoutNet:
+          type: string
+          nullable: true
+        bsaExternalUrlId:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        pageUrl:
+          type: string
+          nullable: true
+        searchKeywords:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        versionId:
+          type: integer
+        version:
+          type: integer
+        versionEffectiveDt:
+          type: string
+        versionExpiryDt:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        header:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        footer:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        adminNotes:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        image:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl300:
+          type: string
+        requirements:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - versionId
+              - listNumber
+              - number
+              - name
+              - nameShort
+              - sortOrder
+              - footer
+              - childrenRequired
+              - required
+              - parentRequirementId
+              - mappingId
+              - newRequirementId
+              - oldRequirementId1
+              - oldRequirementId2
+            properties:
+              id:
+                type: integer
+              versionId:
+                type: integer
+              listNumber:
+                type: string
+                nullable: true
+              number:
+                type: string
+                nullable: true
+              name:
+                type: string
+              nameShort:
+                type: string
+                nullable: true
+              sortOrder:
+                type: number
+              footer:
+                type: string
+                description: Only null has been observed, so the type is a guess.
+                nullable: true
+              childrenRequired:
+                type: integer
+                nullable: true
+              required:
+                type: boolean
+              parentRequirementId:
+                type: integer
+                nullable: true
+              mappingId:
+                type: string
+                description: Only null has been observed, so the type is a guess.
+                nullable: true
+              newRequirementId:
+                type: string
+                description: Only null has been observed, so the type is a guess.
+                nullable: true
+              oldRequirementId1:
+                type: string
+                description: Only null has been observed, so the type is a guess.
+                nullable: true
+              oldRequirementId2:
+                type: string
+                description: Only null has been observed, so the type is a guess.
+                nullable: true
+    AwardRequirementsResponse:
+      type: object
+      description: An award and its requirements. Many awards have none.
+      required:
+        - awardId
+        - awardName
+        - awardVersionId
+        - version
+        - versionExpiredDate
+        - versionEffectiveDt
+        - versionExpiryDt
+        - versionImage
+        - image
+        - imageUrl100
+        - imageUrl200
+        - imageUrl300
+        - imageUrl400
+        - requirements
+      properties:
+        awardId:
+          type: string
+        awardName:
+          type: string
+        awardVersionId:
+          type: integer
+        version:
+          type: string
+        versionExpiredDate:
+          type: string
+        versionEffectiveDt:
+          type: string
+        versionExpiryDt:
+          type: string
+        versionImage:
+          type: string
+        image:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl300:
+          type: string
+        imageUrl400:
+          type: string
+        requirements:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - number
+              - name
+              - listNumber
+              - sortOrder
+              - footer
+              - childrenRequired
+              - required
+              - parentRequirementId
+              - totalMBRequired
+              - linkedAdventureRequirementId
+              - linkedAdventureId
+              - linkedMeritBadgeId
+            properties:
+              id:
+                type: string
+              number:
+                type: string
+              name:
+                type: string
+              listNumber:
+                type: string
+              sortOrder:
+                type: string
+              footer:
+                type: string
+              childrenRequired:
+                type: string
+              required:
+                type: string
+              parentRequirementId:
+                type: string
+              totalMBRequired:
+                type: string
+              linkedAdventureRequirementId:
+                type: string
+              linkedAdventureId:
+                type: string
+              linkedMeritBadgeId:
+                type: string
+    MeritBadgeRequirementsResponse:
+      type: object
+      description: A merit badge and its requirements. The requirement list is flat.
+      required:
+        - meritBadgeId
+        - meritBadgeName
+        - version
+        - versionId
+        - versionEffectiveDt
+        - versionExpiryDt
+        - eagleRequired
+        - imageUrl50
+        - imageUrl100
+        - imageUrl200
+        - requirements
+      properties:
+        meritBadgeId:
+          type: string
+        meritBadgeName:
+          type: string
+        version:
+          type: string
+        versionId:
+          type: string
+        versionEffectiveDt:
+          type: string
+        versionExpiryDt:
+          type: string
+        eagleRequired:
+          type: string
+        imageUrl50:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        requirements:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - name
+              - listNumber
+              - requirementNumber
+              - sortOrder
+              - childrenRequired
+              - required
+              - parentRequirementId
+              - daysRequired
+              - counselorApproval
+              - footer
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              listNumber:
+                type: string
+              requirementNumber:
+                type: string
+              sortOrder:
+                type: string
+              childrenRequired:
+                type: string
+              required:
+                type: string
+              parentRequirementId:
+                type: string
+              daysRequired:
+                type: string
+              counselorApproval:
+                type: string
+              footer:
+                type: string
+    ActivityCategory:
+      type: object
+      description: Entry in the list of activity categories.
+      required:
+        - id
+        - name
+        - description
+        - actTypeId
+        - effectiveDt
+        - expiryDt
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        actTypeId:
+          type: integer
+        effectiveDt:
+          type: string
+        expiryDt:
+          type: string
+    ActivityCollaborativeOrganization:
+      type: object
+      description: Entry in the list of organizations that activities can be run with.
+      required:
+        - id
+        - name
+        - isBSA
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        isBSA:
+          type: boolean
+    AkelaMeritBadge:
+      type: object
+      description:
+        Entry in the list of merit badges with their Akela and Scoutbook
+        IDs.
+      required:
+        - id
+        - short
+        - long
+        - effectiveDt
+        - expiryDt
+        - akImage
+        - scoutbookId
+        - sbImage
+      properties:
+        id:
+          type: integer
+        short:
+          type: string
+        long:
+          type: string
+        effectiveDt:
+          type: string
+        expiryDt:
+          type: string
+          nullable: true
+        akImage:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        scoutbookId:
+          type: integer
+          nullable: true
+        sbImage:
+          type: string
+          nullable: true
+    CalendarEventType:
+      type: object
+      description: Entry in the list of calendar event types.
+      required:
+        - id
+        - name
+        - shortCode
+        - pack
+        - den
+        - troop
+        - patrol
+        - crew
+        - ship
+        - post
+        - club
+        - lab
+        - effectiveDt
+        - expiryDt
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        shortCode:
+          type: string
+        pack:
+          type: boolean
+        den:
+          type: boolean
+        troop:
+          type: boolean
+        patrol:
+          type: boolean
+        crew:
+          type: boolean
+        ship:
+          type: boolean
+        post:
+          type: boolean
+        club:
+          type: boolean
+        lab:
+          type: boolean
+        effectiveDt:
+          type: string
+        expiryDt:
+          type: string
+          nullable: true
+    AdvancementPosition:
+      type: object
+      description: Entry in the list of positions, for advancement.
+      required:
+        - id
+        - name
+        - minAge
+        - maxAge
+        - isAdultPosition
+        - isLeadershipPosition
+        - positionCode
+        - isUnitPosition
+        - isDistrictPosition
+        - isCouncilPosition
+        - isTerritoryPosition
+        - isNationalPosition
+        - isRetired
+        - akelaSkPositionCd
+        - akelaPositionId
+        - isKey3
+        - unitTypes
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        minAge:
+          type: string
+        maxAge:
+          type: string
+        isAdultPosition:
+          type: string
+        isLeadershipPosition:
+          type: string
+        positionCode:
+          type: string
+        isUnitPosition:
+          type: string
+        isDistrictPosition:
+          type: string
+        isCouncilPosition:
+          type: string
+        isTerritoryPosition:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        isNationalPosition:
+          type: string
+        isRetired:
+          type: string
+        akelaSkPositionCd:
+          type: string
+        akelaPositionId:
+          type: string
+        isKey3:
+          type: string
+        unitTypes:
+          type: array
+          items:
+            type: object
+            required:
+              - image
+              - unitTypeId
+            properties:
+              image:
+                type: string
+              unitTypeId:
+                type: string
+    SwimmingClassification:
+      type: object
+      description: Entry in the list of swimming classifications.
+      required:
+        - id
+        - name
+        - short
+        - effectiveDt
+        - expiryDt
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        short:
+          type: string
+        effectiveDt:
+          type: string
+        expiryDt:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+    UnitTimezone:
+      type: object
+      description: Entry in the list of unit time zones.
+      required:
+        - timezoneCode
+      properties:
+        timezoneCode:
+          type: string
+    YouthLeadershipPosition:
+      type: object
+      description: Entry in the list of youth leadership positions.
+      required:
+        - id
+        - name
+        - minAge
+        - maxAge
+        - positionCode
+        - isUnitPosition
+        - isDistrictPosition
+        - isCouncilPosition
+        - isTerritoryPosition
+        - isNationalPosition
+        - akelaSkPositionCd
+        - akelaPositionId
+        - isKey3
+        - unitTypes
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        minAge:
+          type: integer
+          nullable: true
+        maxAge:
+          type: integer
+          nullable: true
+        positionCode:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        isUnitPosition:
+          type: boolean
+        isDistrictPosition:
+          type: boolean
+        isCouncilPosition:
+          type: boolean
+        isTerritoryPosition:
+          type: boolean
+        isNationalPosition:
+          type: boolean
+        akelaSkPositionCd:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        akelaPositionId:
+          type: integer
+          nullable: true
+        isKey3:
+          type: boolean
+        unitTypes:
+          type: array
+          items:
+            type: object
+            required:
+              - image
+              - unitTypeId
+            properties:
+              image:
+                type: string
+                nullable: true
+              unitTypeId:
+                type: integer
+    CommunicationType:
+      type: object
+      description: Entry in the list of communication types.
+      required:
+        - id
+        - classificationId
+        - name
+        - short
+        - doNotDisplay
+      properties:
+        id:
+          type: string
+        classificationId:
+          type: string
+        name:
+          type: string
+        short:
+          type: string
+        doNotDisplay:
+          type: string
+    MobilePhoneCarrier:
+      type: object
+      description: Entry in the list of mobile phone carriers.
+      required:
+        - id
+        - name
+        - short
+        - effectiveDt
+        - expiryDt
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        short:
+          type: string
+        effectiveDt:
+          type: string
+        expiryDt:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+    PhoneCountryCode:
+      type: object
+      description: Entry in the list of phone country codes.
+      required:
+        - name
+        - short
+        - id
+      properties:
+        name:
+          type: string
+        short:
+          type: string
+        id:
+          type: string
+    SchoolGrade:
+      type: object
+      description: Entry in the list of school grades.
+      required:
+        - id
+        - gradeName
+        - displayOrder
+      properties:
+        id:
+          type: integer
+        gradeName:
+          type: string
+        displayOrder:
+          type: integer
+    PersonPosition:
+      type: object
+      description: Entry in the list of positions, for people.
+      required:
+        - id
+        - name
+        - short
+        - code
+        - typeCode
+        - key3
+        - plus3
+        - organizationTypeId
+        - organizationType
+        - packPosition
+        - troopPosition
+        - teamPosition
+        - crewPosition
+        - shipPosition
+        - explorerPosition
+        - stemPosition
+        - paidRegistrationRequired
+        - isAdult
+        - cbcRequired
+        - extendedAccessEligible
+        - directContact
+        - effectiveDate
+        - expiryDate
+        - functionalPositionFlag
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        short:
+          type: string
+        code:
+          type: string
+        typeCode:
+          type: string
+        key3:
+          type: boolean
+        plus3:
+          type: boolean
+        organizationTypeId:
+          type: string
+        organizationType:
+          type: string
+        packPosition:
+          type: boolean
+        troopPosition:
+          type: boolean
+        teamPosition:
+          type: boolean
+        crewPosition:
+          type: boolean
+        shipPosition:
+          type: boolean
+        explorerPosition:
+          type: boolean
+        stemPosition:
+          type: boolean
+        paidRegistrationRequired:
+          type: boolean
+        isAdult:
+          type: boolean
+        cbcRequired:
+          type: boolean
+        extendedAccessEligible:
+          type: string
+        directContact:
+          type: boolean
+        effectiveDate:
+          type: string
+        expiryDate:
+          type: string
+        functionalPositionFlag:
+          type: boolean
+    RelationshipType:
+      type: object
+      description: Entry in the list of relationship types.
+      required:
+        - id
+        - name
+        - gender
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        gender:
+          type: string
+    RenewalOptOutReason:
+      type: object
+      description: Entry in the list of renewal opt-out reasons.
+      required:
+        - id
+        - name
+        - description
+        - effectiveDt
+        - expiryDt
+        - createdBy
+        - createdDt
+        - lastModifiedBy
+        - lastModifiedDt
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        effectiveDt:
+          type: string
+        expiryDt:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        createdBy:
+          type: string
+        createdDt:
+          type: string
+        lastModifiedBy:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        lastModifiedDt:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
     ErrorResponse:
       type: object
       description: Standard error response
@@ -4074,7 +5470,7 @@ components:
             ServiceProjectsTotalAttendance:
               type: integer
             ServiceHours:
-              type: integer
+              type: number
             ConservationHours:
               type: integer
         Hikes:
@@ -4166,6 +5562,46 @@ components:
           type: integer
         MeritBAdgesYTD:
           type: integer
+        VenturingAwardMTD:
+          type: integer
+        VenturingAwardYTD:
+          type: integer
+        VenturingDiscoveryAwardMTD:
+          type: integer
+        VenturingDiscoveryAwardYTD:
+          type: integer
+        VenturingPathfinderAwardMTD:
+          type: integer
+        VenturingPathfinderAwardYTD:
+          type: integer
+        VenturingSummitAwardMTD:
+          type: integer
+        VenturingSummitAwardYTD:
+          type: integer
+        VenturingTotalMTD:
+          type: integer
+        VenturingTotalYTD:
+          type: integer
+        ApprenticeSeamanMTD:
+          type: integer
+        ApprenticeSeamanYTD:
+          type: integer
+        OrdinarySeamanMTD:
+          type: integer
+        OrdinarySeamanYTD:
+          type: integer
+        AbleSeamanMTD:
+          type: integer
+        AbleSeamanYTD:
+          type: integer
+        QuartermasterMTD:
+          type: integer
+        QuartermasterYTD:
+          type: integer
+        SeaRanksMTD:
+          type: integer
+        SeaRanksYTD:
+          type: integer
     UnitRenewalStatusDashboardResponse:
       type: object
       description: Unit-level renewal status
@@ -4239,6 +5675,14 @@ components:
           $ref: "#/components/schemas/MembershipDemographics"
         VenturingTotal:
           $ref: "#/components/schemas/MembershipDemographics"
+        SeaScoutsTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        ExploringTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        StemTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        LoneBSAScoutsTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
     MembershipDemographics:
       type: object
       description: Membership demographics by program
@@ -4259,7 +5703,7 @@ components:
           type: number
         NewChangeMarker:
           type: integer
-          description: "1 = increase, -1 = decrease, 0 = no change"
+          description: 1 = increase, -1 = decrease, 0 = no change
         ActualBoys:
           type: integer
         ActualGirls:
@@ -4303,6 +5747,12 @@ components:
         Age18:
           type: integer
         Age19:
+          type: integer
+        cumm12mNewRegsAll:
+          type: integer
+        cumm12mNewRegsBoys:
+          type: integer
+        cumm12mNewRegGirls:
           type: integer
     # ============================================
     # Registration Response Schemas
@@ -5309,6 +6759,7 @@ components:
           type: string
         county:
           type: string
+          nullable: true
         zipCode:
           type: string
         zipCodeEx:
@@ -5327,6 +6778,7 @@ components:
           description: Boolean as string - True or False
         effectiveDt:
           type: string
+          nullable: true
           format: date
         expiryDt:
           type: string
@@ -6276,16 +7728,25 @@ components:
           type: integer
           description: User ID of the approving leader
     LeaderApprovalResponse:
+      description: |-
+        Scoutbook Plus accepts either an object or an array, and reads poid from
+        it. Other fields have not been observed.
+      oneOf:
+        - $ref: "#/components/schemas/LeaderApprovalResult"
+        - type: array
+          items:
+            $ref: "#/components/schemas/LeaderApprovalResult"
+    LeaderApprovalResult:
       type: object
-      description: Response from leader approval
       properties:
-        success:
-          type: boolean
-        approvedCount:
-          type: integer
+        poid:
+          description: Purchase order ID, used to open the advancement report.
     UnapproveAdvancementRequest:
       type: object
-      description: Request to unapprove/revert an advancement
+      description: |-
+        Advancement to revert.
+        Taken from the requests that Scoutbook Plus sends; not tested against the
+        live API.
       required:
         - userId
         - organizationGuid
@@ -6309,15 +7770,17 @@ components:
         advancementType:
           type: string
           enum:
-            - rank
-            - meritBadge
-            - award
-            - adventure
-          description: Type of advancement
+            - Rank
+            - Merit Badge
+            - Award
+            - Adventure
+          description: Display name, unlike the camelCase values used when approving
         newStatus:
           type: string
-          default: "Not Complete"
-          description: Status to set (typically "Not Complete")
+          description: |-
+            Status to set. Scoutbook Plus sends "Not Complete" by default, and
+            also "Completed" and "Leader Approved".
+          default: Not Complete
     ShootingSportsElective:
       type: object
       description: |-
@@ -6668,9 +8131,23 @@ components:
           type: string
     YouthRanksResponse:
       type: object
-      description: Youth's rank progress
+      description: Youth's rank progress, grouped by program.
       properties:
-        userId:
+        status:
+          type: string
+        program:
+          type: array
+          items:
+            $ref: "#/components/schemas/YouthRankProgram"
+    YouthRankProgram:
+      type: object
+      description: Ranks within one program.
+      properties:
+        programId:
+          type: integer
+        program:
+          type: string
+        totalNumberOfRanks:
           type: integer
         ranks:
           type: array
@@ -6678,27 +8155,114 @@ components:
             $ref: "#/components/schemas/YouthRankProgress"
     YouthRankProgress:
       type: object
-      description: Progress on a specific rank
+      description: |-
+        Progress on a specific rank.
+        Based on one youth, so other records may omit fields or return null.
       properties:
-        rankId:
+        id:
           type: integer
-        rankName:
+        name:
           type: string
-        status:
+        versionId:
+          type: integer
+        version:
           type: string
-          enum:
-            - Not Started
-            - In Progress
-            - Leader Approved
-            - Recorded
         dateEarned:
           type: string
-          format: date
+        leaderApprovedUserId:
+          type: integer
           nullable: true
-        completedRequirements:
+        leaderApprovedDate:
+          type: string
+          nullable: true
+        leaderApprovedFirstName:
+          type: string
+          nullable: true
+        leaderApprovedLastName:
+          type: string
+          nullable: true
+        awarded:
+          type: boolean
+        poid:
           type: integer
-        totalRequirements:
+          nullable: true
+        header:
+          type: string
+          nullable: true
+        footer:
+          type: string
+          nullable: true
+        adminNotes:
+          type: string
+          nullable: true
+        proofReadDate:
+          type: string
+        active:
+          type: boolean
+        disabledOnQuickEntry:
+          type: boolean
+        short:
+          type: string
+        reallyShort:
+          type: string
+        level:
           type: integer
+        image:
+          type: string
+        searchKeywords:
+          type: string
+        lds:
+          type: boolean
+        sku:
+          type: integer
+          nullable: true
+        price:
+          type: number
+        priceLastUpdated:
+          type: string
+          nullable: true
+        scoutNet:
+          type: string
+        imageUrl50:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl400:
+          type: string
+        percentCompleted:
+          type: number
+        markedCompletedDate:
+          type: string
+          nullable: true
+        markedCompletedUserId:
+          type: integer
+          nullable: true
+        markedCompletedFirstName:
+          type: string
+          nullable: true
+        markedCompletedLastName:
+          type: string
+          nullable: true
+        awardedDate:
+          type: string
+          nullable: true
+        awardedUserId:
+          type: integer
+          nullable: true
+        awardedFirstName:
+          type: string
+          nullable: true
+        awardedLastName:
+          type: string
+          nullable: true
+        status:
+          type: string
+        programId:
+          type: integer
+        program:
+          type: string
     YouthRankRequirementsResponse:
       type: object
       description: Youth's requirement completion for a rank
@@ -6741,60 +8305,296 @@ components:
           format: date
           nullable: true
     YouthMeritBadgesResponse:
-      type: object
-      description: Youth's merit badge progress
-      properties:
-        userId:
-          type: integer
-        meritBadges:
-          type: array
-          items:
-            $ref: "#/components/schemas/YouthMeritBadgeProgress"
+      type: array
+      description: Youth's merit badge progress.
+      items:
+        $ref: "#/components/schemas/YouthMeritBadgeProgress"
     YouthMeritBadgeProgress:
       type: object
-      description: Progress on a merit badge
+      description: |-
+        Progress on a merit badge.
+        Based on one youth, so other records may omit fields or return null.
       properties:
-        meritBadgeId:
+        id:
           type: integer
+        version:
+          type: string
+        versionId:
+          type: string
         name:
           type: string
-        status:
+        short:
+          type: string
+        description:
+          type: string
+        meritBadgeCategoryId:
+          type: integer
+        meritBadgeCategoryName:
+          type: string
+        bsaNumber:
+          type: string
+        imageFilename:
+          type: string
+        imageUrl50:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        isEagleRequired:
+          type: boolean
+        centennial:
+          type: boolean
+        dateCreated:
+          type: string
+        dateDiscontinued:
+          type: string
+        lastUpdated:
+          type: string
+        adminNotes:
+          type: string
+        worksheetDOC:
+          type: string
+        worksheetPDF:
+          type: string
+        bsaPamphletNumber:
+          type: string
+        bsaPamphletEdition:
+          type: string
+        bsaPamphletImage:
+          type: string
+        bsaEmblemNumber:
+          type: string
+        bsaEmblemImage:
+          type: string
+        bsaRequirements:
+          type: string
+        pageURL:
+          type: string
+        searchKeywords:
+          type: string
+        sku:
+          type: string
+        price:
+          type: number
+        priceLastUpdated:
           type: string
         dateStarted:
           type: string
-          format: date
-          nullable: true
+        leaderSignedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        leaderSignedDate:
+          type: string
         dateCompleted:
           type: string
-          format: date
+        markedCompletedDate:
+          type: string
+        markedCompletedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        markedCompletedFirstName:
+          type: string
+        markedCompletedLastName:
+          type: string
+        percentCompleted:
+          type: number
+        assignedCounselorUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        counselorApprovedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        counselorApprovedFirstName:
+          type: string
           nullable: true
-        counselorId:
-          type: integer
+        counselorApprovedLastName:
+          type: string
           nullable: true
+        counselorApprovedDate:
+          type: string
+          nullable: true
+        leaderApprovedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        leaderApprovedDate:
+          type: string
+        leaderApprovedFirstName:
+          type: string
+        leaderApprovedLastName:
+          type: string
+        checkedRecordedUserId:
+          type: string
+        checkedRecordedDate:
+          type: string
+        awardedDate:
+          type: string
+        awardedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        awardedFirstName:
+          type: string
+        awardedLastName:
+          type: string
+        poid:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        status:
+          type: string
     YouthAwardsResponse:
-      type: object
-      description: Youth's awards
-      properties:
-        userId:
-          type: integer
-        awards:
-          type: array
-          items:
-            $ref: "#/components/schemas/YouthAward"
+      type: array
+      description: Youth's awards.
+      items:
+        $ref: "#/components/schemas/YouthAward"
     YouthAward:
       type: object
-      description: Award earned by youth
+      description: |-
+        Award progress for a youth.
+        Based on one youth, so other records may omit fields or return null.
       properties:
         awardId:
           type: integer
         userAwardId:
+          type: integer
+        percentCompleted:
+          type: number
+        markedCompletedDate:
           type: string
-        name:
+          nullable: true
+        markedCompletedUserId:
+          type: integer
+          nullable: true
+        markedCompletedFirstName:
           type: string
+          nullable: true
+        markedCompletedLastName:
+          type: string
+          nullable: true
         dateEarned:
           type: string
-          format: date
+          nullable: true
+        leaderApprovedUserId:
+          type: integer
+          nullable: true
+        leaderApprovedDate:
+          type: string
+          nullable: true
+        leaderApprovedFirstName:
+          type: string
+          nullable: true
+        leaderApprovedLastName:
+          type: string
+          nullable: true
+        awarded:
+          type: boolean
+        awardedDate:
+          type: string
+          nullable: true
+        awardedUserId:
+          type: integer
+          nullable: true
+        awardedFirstName:
+          type: string
+          nullable: true
+        awardedLastName:
+          type: string
+          nullable: true
+        referenceId:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        cacheDate:
+          type: string
+        poid:
+          type: integer
+          nullable: true
+        name:
+          type: string
+        short:
+          type: string
+        category:
+          type: string
+        itemNumber:
+          type: string
+        rankId:
+          type: integer
+          nullable: true
+        image:
+          type: string
+        imageSmall:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        skuName:
+          type: string
+        price:
+          type: number
+        priceLastUpdated:
+          type: string
+          nullable: true
+        adultAward:
+          type: boolean
+        adminNotes:
+          type: string
+          nullable: true
+        unitTypeId:
+          type: integer
+          nullable: true
+        scoutNet:
+          type: string
+          nullable: true
+        showOnEvents:
+          type: boolean
+        showOnQuickEntry:
+          type: boolean
+        activeDate:
+          type: string
+          nullable: true
+        expiredDate:
+          type: string
+          nullable: true
         status:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl300:
+          type: string
+        imageUrl400:
+          type: string
+        rank:
+          type: string
+          nullable: true
+        awardVersionId:
+          type: integer
+        version:
+          type: string
+        versionEffectiveDt:
+          type: string
+        versionExpiryDt:
+          type: string
+          nullable: true
+        unitType:
+          type: string
+        program:
           type: string
     AdvancementCommentsRequest:
       type: object
@@ -6802,7 +8602,6 @@ components:
       required:
         - advancementId
         - advancementType
-        - versionId
       properties:
         advancementId:
           type: integer
@@ -6816,82 +8615,312 @@ components:
         versionId:
           type: integer
     AdvancementCommentsResponse:
-      type: object
-      description: Comments for an advancement
-      properties:
-        comments:
-          type: array
-          items:
-            $ref: "#/components/schemas/AdvancementComment"
+      type: array
+      description: Comments on an advancement and its requirements.
+      items:
+        $ref: "#/components/schemas/AdvancementComment"
     AdvancementComment:
       type: object
-      description: Individual comment
+      description: |-
+        Individual comment. Field names are those Scoutbook Plus reads; types are
+        inferred from the names and unverified.
       properties:
-        commentId:
+        id:
           type: integer
-        text:
+        advancementRequirementId:
+          type: integer
+          nullable: true
+          description: Null when the comment is on the advancement itself
+        comments:
           type: string
-        createdBy:
-          type: integer
-        createdDate:
+          description: Comment text
+        dateCreated:
           type: string
-          format: date-time
-    ActivityApprovalRequest:
-      type: object
-      description: Request to approve/decline activity
-      properties:
-        activityId:
-          type: integer
         userId:
           type: integer
-        organizationGuid:
+          description: Author's user ID
+        firstName:
           type: string
-          format: uuid
-    RecordAdvancementRequest:
-      type: object
-      description: Request to record advancement for youth
-      properties:
-        userIds:
+        middleName:
+          type: string
+          nullable: true
+        lastName:
+          type: string
+        pictureURL:
+          type: string
+          nullable: true
+        photos:
           type: array
           items:
-            type: integer
-          description: List of youth user IDs
-        advancementId:
-          type: integer
+            type: object
+            properties:
+              title:
+                type: string
+    ActivityApprovalRequest:
+      type: object
+      description: |-
+        Activities to approve.
+        Taken from the requests that Scoutbook Plus sends; not tested against the
+        live API.
+      required:
+        - organizationGuid
+        - activities
+      properties:
         organizationGuid:
           type: string
           format: uuid
-        dateCompleted:
-          type: string
-          format: date
-        markedCompletedUserId:
-          type: integer
-    RecordAdvancementResponse:
+        activities:
+          type: array
+          items:
+            type: object
+            required:
+              - activityId
+            properties:
+              activityId:
+                type: integer
+              activityValues:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    activityValueTypeId:
+                      type: integer
+                    activityValue:
+                      type: number
+                      description: Amount, such as hours, nights or miles
+              note:
+                type: string
+              leaderApprovedId:
+                type: integer
+                description: User ID of the approving leader
+              leaderApprovedDate:
+                type: string
+                format: date
+    ActivityDeclineRequest:
       type: object
-      description: Response from recording advancement
+      description: |-
+        Activities to decline.
+        Taken from the requests that Scoutbook Plus sends; not tested against the
+        live API. Activity entries may hold
+        more fields than activityId.
+      required:
+        - organizationGuid
+        - activities
       properties:
-        success:
-          type: boolean
-        recordedCount:
-          type: integer
+        organizationGuid:
+          type: string
+          format: uuid
+        activities:
+          type: array
+          items:
+            type: object
+            required:
+              - activityId
+            properties:
+              activityId:
+                type: integer
+    RecordRanksRequest:
+      type: array
+      description: |-
+        One entry per youth.
+        Taken from the requests that Scoutbook Plus sends; not tested against the
+        live API.
+      items:
+        type: object
+        required:
+          - organizationGuid
+          - userId
+          - ranks
+        properties:
+          organizationGuid:
+            type: string
+            format: uuid
+          userId:
+            type: integer
+            description: Youth member's user ID
+          ranks:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: integer
+                  description: ID of the advancement
+                dateEarned:
+                  type: string
+                  format: date
+                markedCompletedUserId:
+                  type: integer
+                markedCompletedDate:
+                  type: string
+                  format: date
+                leaderApprovedUserId:
+                  type: integer
+                awarded:
+                  type: boolean
+    RecordAwardsRequest:
+      type: array
+      description: |-
+        One entry per youth.
+        Taken from the requests that Scoutbook Plus sends; not tested against the
+        live API.
+      items:
+        type: object
+        required:
+          - organizationGuid
+          - userId
+          - awards
+        properties:
+          organizationGuid:
+            type: string
+            format: uuid
+          userId:
+            type: integer
+            description: Youth member's user ID
+          awards:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: integer
+                  description: ID of the advancement
+                dateEarned:
+                  type: string
+                  format: date
+                markedCompletedDate:
+                  type: string
+                  format: date
+                leaderApprovedUserId:
+                  type: integer
+                awarded:
+                  type: boolean
+    RecordAdventuresRequest:
+      type: array
+      description: |-
+        One entry per youth.
+        Taken from the requests that Scoutbook Plus sends; not tested against the
+        live API.
+      items:
+        type: object
+        required:
+          - organizationGuid
+          - userId
+          - adventures
+        properties:
+          organizationGuid:
+            type: string
+            format: uuid
+          userId:
+            type: integer
+            description: Youth member's user ID
+          adventures:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: integer
+                  description: ID of the advancement
+                dateCompleted:
+                  type: string
+                  format: date
+                markedCompletedUserId:
+                  type: integer
+                markedCompletedDate:
+                  type: string
+                  format: date
+                leaderApprovedUserId:
+                  type: integer
+                awarded:
+                  type: boolean
+    RecordMeritBadgesRequest:
+      type: array
+      description: |-
+        One entry per youth.
+        Taken from the requests that Scoutbook Plus sends; not tested against the
+        live API.
+      items:
+        type: object
+        required:
+          - organizationGuid
+          - userId
+          - meritBadges
+        properties:
+          organizationGuid:
+            type: string
+            format: uuid
+          userId:
+            type: integer
+            description: Youth member's user ID
+          meritBadges:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: integer
+                  description: ID of the advancement
+                dateCompleted:
+                  type: string
+                  format: date
+                markedCompletedUserId:
+                  type: integer
+                markedCompletedDate:
+                  type: string
+                  format: date
+                leaderApprovedUserId:
+                  type: integer
+                dateAwarded:
+                  type: string
+                  format: date
+    RecordAdvancementResponse:
+      description: The success response has not been observed.
     AdvancementDashboard:
       type: object
-      description: Unit advancement dashboard data
+      description: Unit advancement counts by status.
       properties:
-        organizationGuid:
-          type: string
-          format: uuid
-        totalYouth:
-          type: integer
-        advancementStats:
+        completed:
           type: object
           properties:
-            ranksEarnedThisYear:
+            ranks:
               type: integer
-            meritBadgesEarnedThisYear:
+            meritBadges:
               type: integer
-            awardsEarnedThisYear:
+            awards:
               type: integer
+            adventures:
+              type: integer
+            requirements:
+              $ref: "#/components/schemas/AdvancementCounts"
+        notPurchased:
+          $ref: "#/components/schemas/AdvancementCounts"
+        purchasedNotAwarded:
+          $ref: "#/components/schemas/AdvancementCounts"
+        awarded:
+          $ref: "#/components/schemas/AdvancementCounts"
+    AdvancementCounts:
+      type: object
+      properties:
+        ranks:
+          type: integer
+        meritBadges:
+          type: integer
+        awards:
+          type: integer
+        adventures:
+          type: integer
+      description: Number of advancements of each type.
     UnitRosterResponse:
       type: object
       description: |
