@@ -5470,7 +5470,7 @@ components:
             ServiceProjectsTotalAttendance:
               type: integer
             ServiceHours:
-              type: integer
+              type: number
             ConservationHours:
               type: integer
         Hikes:
@@ -5562,6 +5562,46 @@ components:
           type: integer
         MeritBAdgesYTD:
           type: integer
+        VenturingAwardMTD:
+          type: integer
+        VenturingAwardYTD:
+          type: integer
+        VenturingDiscoveryAwardMTD:
+          type: integer
+        VenturingDiscoveryAwardYTD:
+          type: integer
+        VenturingPathfinderAwardMTD:
+          type: integer
+        VenturingPathfinderAwardYTD:
+          type: integer
+        VenturingSummitAwardMTD:
+          type: integer
+        VenturingSummitAwardYTD:
+          type: integer
+        VenturingTotalMTD:
+          type: integer
+        VenturingTotalYTD:
+          type: integer
+        ApprenticeSeamanMTD:
+          type: integer
+        ApprenticeSeamanYTD:
+          type: integer
+        OrdinarySeamanMTD:
+          type: integer
+        OrdinarySeamanYTD:
+          type: integer
+        AbleSeamanMTD:
+          type: integer
+        AbleSeamanYTD:
+          type: integer
+        QuartermasterMTD:
+          type: integer
+        QuartermasterYTD:
+          type: integer
+        SeaRanksMTD:
+          type: integer
+        SeaRanksYTD:
+          type: integer
     UnitRenewalStatusDashboardResponse:
       type: object
       description: Unit-level renewal status
@@ -5635,6 +5675,14 @@ components:
           $ref: "#/components/schemas/MembershipDemographics"
         VenturingTotal:
           $ref: "#/components/schemas/MembershipDemographics"
+        SeaScoutsTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        ExploringTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        StemTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        LoneBSAScoutsTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
     MembershipDemographics:
       type: object
       description: Membership demographics by program
@@ -5655,7 +5703,7 @@ components:
           type: number
         NewChangeMarker:
           type: integer
-          description: "1 = increase, -1 = decrease, 0 = no change"
+          description: 1 = increase, -1 = decrease, 0 = no change
         ActualBoys:
           type: integer
         ActualGirls:
@@ -5699,6 +5747,12 @@ components:
         Age18:
           type: integer
         Age19:
+          type: integer
+        cumm12mNewRegsAll:
+          type: integer
+        cumm12mNewRegsBoys:
+          type: integer
+        cumm12mNewRegGirls:
           type: integer
     # ============================================
     # Registration Response Schemas
@@ -6705,6 +6759,7 @@ components:
           type: string
         county:
           type: string
+          nullable: true
         zipCode:
           type: string
         zipCodeEx:
@@ -6723,6 +6778,7 @@ components:
           description: Boolean as string - True or False
         effectiveDt:
           type: string
+          nullable: true
           format: date
         expiryDt:
           type: string
@@ -8075,9 +8131,23 @@ components:
           type: string
     YouthRanksResponse:
       type: object
-      description: Youth's rank progress
+      description: Youth's rank progress, grouped by program.
       properties:
-        userId:
+        status:
+          type: string
+        program:
+          type: array
+          items:
+            $ref: "#/components/schemas/YouthRankProgram"
+    YouthRankProgram:
+      type: object
+      description: Ranks within one program.
+      properties:
+        programId:
+          type: integer
+        program:
+          type: string
+        totalNumberOfRanks:
           type: integer
         ranks:
           type: array
@@ -8085,27 +8155,114 @@ components:
             $ref: "#/components/schemas/YouthRankProgress"
     YouthRankProgress:
       type: object
-      description: Progress on a specific rank
+      description: |-
+        Progress on a specific rank.
+        Based on one youth, so other records may omit fields or return null.
       properties:
-        rankId:
+        id:
           type: integer
-        rankName:
+        name:
           type: string
-        status:
+        versionId:
+          type: integer
+        version:
           type: string
-          enum:
-            - Not Started
-            - In Progress
-            - Leader Approved
-            - Recorded
         dateEarned:
           type: string
-          format: date
+        leaderApprovedUserId:
+          type: integer
           nullable: true
-        completedRequirements:
+        leaderApprovedDate:
+          type: string
+          nullable: true
+        leaderApprovedFirstName:
+          type: string
+          nullable: true
+        leaderApprovedLastName:
+          type: string
+          nullable: true
+        awarded:
+          type: boolean
+        poid:
           type: integer
-        totalRequirements:
+          nullable: true
+        header:
+          type: string
+          nullable: true
+        footer:
+          type: string
+          nullable: true
+        adminNotes:
+          type: string
+          nullable: true
+        proofReadDate:
+          type: string
+        active:
+          type: boolean
+        disabledOnQuickEntry:
+          type: boolean
+        short:
+          type: string
+        reallyShort:
+          type: string
+        level:
           type: integer
+        image:
+          type: string
+        searchKeywords:
+          type: string
+        lds:
+          type: boolean
+        sku:
+          type: integer
+          nullable: true
+        price:
+          type: number
+        priceLastUpdated:
+          type: string
+          nullable: true
+        scoutNet:
+          type: string
+        imageUrl50:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl400:
+          type: string
+        percentCompleted:
+          type: number
+        markedCompletedDate:
+          type: string
+          nullable: true
+        markedCompletedUserId:
+          type: integer
+          nullable: true
+        markedCompletedFirstName:
+          type: string
+          nullable: true
+        markedCompletedLastName:
+          type: string
+          nullable: true
+        awardedDate:
+          type: string
+          nullable: true
+        awardedUserId:
+          type: integer
+          nullable: true
+        awardedFirstName:
+          type: string
+          nullable: true
+        awardedLastName:
+          type: string
+          nullable: true
+        status:
+          type: string
+        programId:
+          type: integer
+        program:
+          type: string
     YouthRankRequirementsResponse:
       type: object
       description: Youth's requirement completion for a rank
@@ -8148,60 +8305,296 @@ components:
           format: date
           nullable: true
     YouthMeritBadgesResponse:
-      type: object
-      description: Youth's merit badge progress
-      properties:
-        userId:
-          type: integer
-        meritBadges:
-          type: array
-          items:
-            $ref: "#/components/schemas/YouthMeritBadgeProgress"
+      type: array
+      description: Youth's merit badge progress.
+      items:
+        $ref: "#/components/schemas/YouthMeritBadgeProgress"
     YouthMeritBadgeProgress:
       type: object
-      description: Progress on a merit badge
+      description: |-
+        Progress on a merit badge.
+        Based on one youth, so other records may omit fields or return null.
       properties:
-        meritBadgeId:
+        id:
           type: integer
+        version:
+          type: string
+        versionId:
+          type: string
         name:
           type: string
-        status:
+        short:
+          type: string
+        description:
+          type: string
+        meritBadgeCategoryId:
+          type: integer
+        meritBadgeCategoryName:
+          type: string
+        bsaNumber:
+          type: string
+        imageFilename:
+          type: string
+        imageUrl50:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        isEagleRequired:
+          type: boolean
+        centennial:
+          type: boolean
+        dateCreated:
+          type: string
+        dateDiscontinued:
+          type: string
+        lastUpdated:
+          type: string
+        adminNotes:
+          type: string
+        worksheetDOC:
+          type: string
+        worksheetPDF:
+          type: string
+        bsaPamphletNumber:
+          type: string
+        bsaPamphletEdition:
+          type: string
+        bsaPamphletImage:
+          type: string
+        bsaEmblemNumber:
+          type: string
+        bsaEmblemImage:
+          type: string
+        bsaRequirements:
+          type: string
+        pageURL:
+          type: string
+        searchKeywords:
+          type: string
+        sku:
+          type: string
+        price:
+          type: number
+        priceLastUpdated:
           type: string
         dateStarted:
           type: string
-          format: date
-          nullable: true
+        leaderSignedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        leaderSignedDate:
+          type: string
         dateCompleted:
           type: string
-          format: date
+        markedCompletedDate:
+          type: string
+        markedCompletedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        markedCompletedFirstName:
+          type: string
+        markedCompletedLastName:
+          type: string
+        percentCompleted:
+          type: number
+        assignedCounselorUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        counselorApprovedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        counselorApprovedFirstName:
+          type: string
           nullable: true
-        counselorId:
-          type: integer
+        counselorApprovedLastName:
+          type: string
           nullable: true
+        counselorApprovedDate:
+          type: string
+          nullable: true
+        leaderApprovedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        leaderApprovedDate:
+          type: string
+        leaderApprovedFirstName:
+          type: string
+        leaderApprovedLastName:
+          type: string
+        checkedRecordedUserId:
+          type: string
+        checkedRecordedDate:
+          type: string
+        awardedDate:
+          type: string
+        awardedUserId:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        awardedFirstName:
+          type: string
+        awardedLastName:
+          type: string
+        poid:
+          description: Returned as an integer or a string.
+          oneOf:
+            - type: integer
+            - type: string
+        status:
+          type: string
     YouthAwardsResponse:
-      type: object
-      description: Youth's awards
-      properties:
-        userId:
-          type: integer
-        awards:
-          type: array
-          items:
-            $ref: "#/components/schemas/YouthAward"
+      type: array
+      description: Youth's awards.
+      items:
+        $ref: "#/components/schemas/YouthAward"
     YouthAward:
       type: object
-      description: Award earned by youth
+      description: |-
+        Award progress for a youth.
+        Based on one youth, so other records may omit fields or return null.
       properties:
         awardId:
           type: integer
         userAwardId:
+          type: integer
+        percentCompleted:
+          type: number
+        markedCompletedDate:
           type: string
-        name:
+          nullable: true
+        markedCompletedUserId:
+          type: integer
+          nullable: true
+        markedCompletedFirstName:
           type: string
+          nullable: true
+        markedCompletedLastName:
+          type: string
+          nullable: true
         dateEarned:
           type: string
-          format: date
+          nullable: true
+        leaderApprovedUserId:
+          type: integer
+          nullable: true
+        leaderApprovedDate:
+          type: string
+          nullable: true
+        leaderApprovedFirstName:
+          type: string
+          nullable: true
+        leaderApprovedLastName:
+          type: string
+          nullable: true
+        awarded:
+          type: boolean
+        awardedDate:
+          type: string
+          nullable: true
+        awardedUserId:
+          type: integer
+          nullable: true
+        awardedFirstName:
+          type: string
+          nullable: true
+        awardedLastName:
+          type: string
+          nullable: true
+        referenceId:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        cacheDate:
+          type: string
+        poid:
+          type: integer
+          nullable: true
+        name:
+          type: string
+        short:
+          type: string
+        category:
+          type: string
+        itemNumber:
+          type: string
+        rankId:
+          type: integer
+          nullable: true
+        image:
+          type: string
+        imageSmall:
+          type: string
+          description: Only null has been observed, so the type is a guess.
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        skuName:
+          type: string
+        price:
+          type: number
+        priceLastUpdated:
+          type: string
+          nullable: true
+        adultAward:
+          type: boolean
+        adminNotes:
+          type: string
+          nullable: true
+        unitTypeId:
+          type: integer
+          nullable: true
+        scoutNet:
+          type: string
+          nullable: true
+        showOnEvents:
+          type: boolean
+        showOnQuickEntry:
+          type: boolean
+        activeDate:
+          type: string
+          nullable: true
+        expiredDate:
+          type: string
+          nullable: true
         status:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl300:
+          type: string
+        imageUrl400:
+          type: string
+        rank:
+          type: string
+          nullable: true
+        awardVersionId:
+          type: integer
+        version:
+          type: string
+        versionEffectiveDt:
+          type: string
+        versionExpiryDt:
+          type: string
+          nullable: true
+        unitType:
+          type: string
+        program:
           type: string
     AdvancementCommentsRequest:
       type: object
@@ -8495,22 +8888,39 @@ components:
       description: The success response has not been observed.
     AdvancementDashboard:
       type: object
-      description: Unit advancement dashboard data
+      description: Unit advancement counts by status.
       properties:
-        organizationGuid:
-          type: string
-          format: uuid
-        totalYouth:
-          type: integer
-        advancementStats:
+        completed:
           type: object
           properties:
-            ranksEarnedThisYear:
+            ranks:
               type: integer
-            meritBadgesEarnedThisYear:
+            meritBadges:
               type: integer
-            awardsEarnedThisYear:
+            awards:
               type: integer
+            adventures:
+              type: integer
+            requirements:
+              $ref: "#/components/schemas/AdvancementCounts"
+        notPurchased:
+          $ref: "#/components/schemas/AdvancementCounts"
+        purchasedNotAwarded:
+          $ref: "#/components/schemas/AdvancementCounts"
+        awarded:
+          $ref: "#/components/schemas/AdvancementCounts"
+    AdvancementCounts:
+      type: object
+      properties:
+        ranks:
+          type: integer
+        meritBadges:
+          type: integer
+        awards:
+          type: integer
+        adventures:
+          type: integer
+      description: Number of advancements of each type.
     UnitRosterResponse:
       type: object
       description: |

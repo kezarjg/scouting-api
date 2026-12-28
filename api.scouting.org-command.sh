@@ -121,7 +121,7 @@ if [ -n "${ORG_GUID:-}" ]; then
 
 	# --- dashboards ---------------------------------------------------------
 	for dashboard in renewalDashboard unitActivitiesDashboard unitAdvancementDashboard \
-		unitRenewalStatusDashboard youthMembershipDashboard; do
+		unitRenewalStatusDashboard youthMembershipDashboard advancementDashboard; do
 		"$CMD" "$OPTS" "${OPTIC_PROXY}/organizations/v2/${ORG_GUID}/${dashboard}" "Authorization: Bearer ${TOKEN}"
 	done
 else
