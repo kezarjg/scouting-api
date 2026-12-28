@@ -17,6 +17,9 @@ externalDocs:
   url: https://github.com/mmarseglia/scouting-api
 servers:
   - url: https://api.scouting.org
+# Default for every operation; public ones override it with an empty list.
+security:
+  - BearerAuth: []
 tags:
   - name: advancements
     description: Everything about Advancement
@@ -48,18 +51,18 @@ paths:
       operationId: getRanks
       security: []
       parameters:
-        - $ref: '#/components/parameters/version'
-        - $ref: '#/components/parameters/id'
-        - $ref: '#/components/parameters/programId'
-        - $ref: '#/components/parameters/status'
+        - $ref: "#/components/parameters/version"
+        - $ref: "#/components/parameters/id"
+        - $ref: "#/components/parameters/programId"
+        - $ref: "#/components/parameters/status"
       responses:
-        '200':
+        "200":
           description: Successful operation
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Ranks'
-        '400':
+                $ref: "#/components/schemas/Ranks"
+        "400":
           description: Bad Request
           content:
             application/json; charset=UTF-8:
@@ -280,9 +283,14 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/MeritBadge"
+                type: object
+                required:
+                  - meritBadges
+                properties:
+                  meritBadges:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/MeritBadge"
         "400":
           description: Bad request
           content:
@@ -2643,7 +2651,8 @@ components:
           example: ""
         footer:
           type: string
-          example: "<strong>NOTES:</strong> The requirements for Scout, Tenderfoot, Second
+          example:
+            "<strong>NOTES:</strong> The requirements for Scout, Tenderfoot, Second
             Class, and First Class ranks may be worked on simultaneously;
             however, these ranks must be earned in sequence.<br><br/>
 
@@ -2661,7 +2670,8 @@ components:
             Scoutmaster in consultation with your parent or guardian."
         header:
           type: string
-          example: "All requirements for the Scout rank must be completed as a member of a
+          example:
+            "All requirements for the Scout rank must be completed as a member of a
             troop or as a Lone Scout. If you have already completed these
             requirements as part of the Webelos Scouting Adventure, simply
             demonstrate your knowledge or skills to your Scoutmaster or other
@@ -3223,6 +3233,7 @@ components:
                 type: string
               skuName:
                 type: string
+                nullable: true
               required:
                 type: boolean
               expiryDt:
@@ -3235,17 +3246,21 @@ components:
                 nullable: true
               sku:
                 type: string
+                nullable: true
               price:
                 type: number
               priceLastUpdated:
                 type: string
+                nullable: true
               scoutNet:
                 type: string
+                nullable: true
               bsaExternalUrlId:
                 type: string
                 nullable: true
               pageUrl:
                 type: string
+                nullable: true
               searchKeywords:
                 type: string
                 nullable: true
@@ -3986,6 +4001,7 @@ components:
           format: date-time
     RenewalDashboardResponse:
       type: object
+      description: Renewal status dashboard (council/district level)
       properties:
         TotalUnits:
           type: integer
@@ -3997,8 +4013,43 @@ components:
           type: integer
         Initiated:
           type: integer
+        Locked:
+          type: integer
+        LockedPaid:
+          type: integer
+        LockedCorSigned:
+          type: integer
+        LockedNotPaidNotCorSigned:
+          type: integer
+        LockedNotPaidCorSigned:
+          type: integer
+        OnHold:
+          type: integer
+        Waiting:
+          type: integer
+        WaitingPaidNotCorSigned:
+          type: integer
+        WaitingNotPaidNotCorSigned:
+          type: integer
+        WaitingNotPaidCorSigned:
+          type: integer
+        SubmittedInternetRecharter:
+          type: integer
+        ManualCharterReceived:
+          type: integer
+        UnitsPendingPayment:
+          type: integer
+        UnitsReadyToPost:
+          type: integer
+        CompletedRenewals:
+          type: integer
+        PrePostedUnits:
+          type: integer
+        UnitsPosted:
+          type: integer
     UnitActivitiesDashboardResponse:
       type: object
+      description: Unit outdoor activities summary
       properties:
         CampOuts:
           type: object
@@ -4011,8 +4062,33 @@ components:
               type: integer
             NightsCamped:
               type: integer
+            DaysCamped:
+              type: integer
+        ServiceProjects:
+          type: object
+          properties:
+            ServiceProjects:
+              type: integer
+            ServiceProjectsScoutParticipating:
+              type: integer
+            ServiceProjectsTotalAttendance:
+              type: integer
+            ServiceHours:
+              type: integer
+            ConservationHours:
+              type: integer
+        Hikes:
+          type: object
+          properties:
+            Hikes:
+              type: integer
+            HikesScoutParticipating:
+              type: integer
+            HikesTotalAttendance:
+              type: integer
     UnitAdvancementDashboardResponse:
       type: object
+      description: Unit advancement statistics by rank
       properties:
         DistrictName:
           type: string
@@ -4024,8 +4100,75 @@ components:
           type: integer
         TigerMTD:
           type: integer
+        TigerYTD:
+          type: integer
+        BobcatMTD:
+          type: integer
+        BobcatYTD:
+          type: integer
+        WolfMTD:
+          type: integer
+        WolfYTD:
+          type: integer
+        BearMTD:
+          type: integer
+        BearYTD:
+          type: integer
+        WebelosMTD:
+          type: integer
+        WebelosYTD:
+          type: integer
+        LightMTD:
+          type: integer
+        LightYTD:
+          type: integer
+        CubsRanksMTD:
+          type: integer
+        CubsRanksYTD:
+          type: integer
+        ScoutMTD:
+          type: integer
+        ScoutYTD:
+          type: integer
+        TenderfootMTD:
+          type: integer
+        TenderfootYTD:
+          type: integer
+        SecondClassMTD:
+          type: integer
+        SecondClassYTD:
+          type: integer
+        FirstClassMTD:
+          type: integer
+        FirstClassYTD:
+          type: integer
+        StarMTD:
+          type: integer
+        StarYTD:
+          type: integer
+        LifeMTD:
+          type: integer
+        LifeYTD:
+          type: integer
+        EagleMTD:
+          type: integer
+        EagleYTD:
+          type: integer
+        BSATotalMTD:
+          type: integer
+        BSATotalYTD:
+          type: integer
+        PalmsMTD:
+          type: integer
+        PalmsYTD:
+          type: integer
+        MeritBAdgesMTD:
+          type: integer
+        MeritBAdgesYTD:
+          type: integer
     UnitRenewalStatusDashboardResponse:
       type: object
+      description: Unit-level renewal status
       properties:
         totalUnits:
           type: integer
@@ -4036,6 +4179,16 @@ components:
         inProcessRenewals:
           type: integer
         initiated:
+          type: integer
+        paymentSubmited:
+          type: integer
+        pendingApproval:
+          type: integer
+        prePostedUnits:
+          type: integer
+        unitsPosted:
+          type: integer
+        unitsClosed:
           type: integer
     RoundtableAttendanceResponse:
       type: object
@@ -4066,6 +4219,7 @@ components:
           type: integer
     YouthMembershipDashboardResponse:
       type: object
+      description: Youth membership statistics and demographics
       properties:
         unitsIncreasedMembershipOverLY:
           type: integer
@@ -4077,6 +4231,79 @@ components:
           type: integer
         retentionPercentage:
           type: number
+        YouthTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        CubScoutsTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        ScoutsBSATotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+        VenturingTotal:
+          $ref: "#/components/schemas/MembershipDemographics"
+    MembershipDemographics:
+      type: object
+      description: Membership demographics by program
+      properties:
+        MembersType:
+          type: string
+        NewBoys:
+          type: integer
+        NewGirls:
+          type: integer
+        NewTotalThisYear:
+          type: integer
+        NewTotalLastYear:
+          type: integer
+        NewDifference:
+          type: integer
+        NewPercentage:
+          type: number
+        NewChangeMarker:
+          type: integer
+          description: "1 = increase, -1 = decrease, 0 = no change"
+        ActualBoys:
+          type: integer
+        ActualGirls:
+          type: integer
+        ActualTotalThisYear:
+          type: integer
+        ActualTotalLastYear:
+          type: integer
+        ActualDifference:
+          type: integer
+        ActualPercentage:
+          type: number
+        ActualChangeMarker:
+          type: integer
+        Age05:
+          type: integer
+        Age06:
+          type: integer
+        Age07:
+          type: integer
+        Age08:
+          type: integer
+        Age09:
+          type: integer
+        Age10:
+          type: integer
+        Age11:
+          type: integer
+        Age12:
+          type: integer
+        Age13:
+          type: integer
+        Age14:
+          type: integer
+        Age15:
+          type: integer
+        Age16:
+          type: integer
+        Age17:
+          type: integer
+        Age18:
+          type: integer
+        Age19:
+          type: integer
     # ============================================
     # Registration Response Schemas
     # ============================================
@@ -5647,12 +5874,25 @@ components:
                       type: boolean
     StripeTokenResponse:
       type: object
-      description: Stripe payment token
+      description: Saved Stripe payment method
       properties:
-        token:
+        paymentMethodType:
           type: string
-        publishableKey:
+          description: "payment_bank or payment_card"
+        last4:
           type: string
+          description: Last 4 digits of account/card
+        bankName:
+          type: string
+        creditCardName:
+          type: string
+        payerName:
+          type: string
+        payerEmail:
+          type: string
+        createdDt:
+          type: string
+          format: date-time
     OrganizationProfileV2:
       type: object
       description: Organization profile from /organizations/v2/{orgGuid}/profile
@@ -6080,73 +6320,352 @@ components:
           description: Status to set (typically "Not Complete")
     ShootingSportsElective:
       type: object
-      description: Shooting Sports elective advancement
+      description: |-
+        Elective with its published versions. Missing dates are empty strings.
+      required:
+        - ssElectiveId
+        - ssName
+        - versions
       properties:
-        id:
+        ssElectiveId:
           type: integer
-        name:
+        ssName:
           type: string
-        description:
+        imageUrl050:
           type: string
-        active:
-          type: boolean
-        programId:
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl300:
+          type: string
+        imageUrl400:
+          type: string
+        expireDate:
+          type: string
+        unitTypeId:
           type: integer
+        rankId:
+          type: integer
+          nullable: true
+        createdOn:
+          type: string
+        createdBy:
+          type: string
+        modifiedOn:
+          type: string
+        modifiedBy:
+          type: string
+        versions:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShootingSportsElectiveVersion"
+    ShootingSportsElectiveVersion:
+      type: object
+      description: |-
+        One published version of an elective.
+      required:
+        - ssVersionId
+        - ssElectiveId
+        - version
+      properties:
+        ssVersionId:
+          type: integer
+        ssElectiveId:
+          type: integer
+        version:
+          type: integer
+        expireDate:
+          type: string
+        header:
+          type: string
+        footer:
+          type: string
+        adminNotes:
+          type: string
+        createdOn:
+          type: string
+        createdBy:
+          type: string
+        modifiedOn:
+          type: string
+        modifiedBy:
+          type: string
+        versionEffectiveDt:
+          type: string
+        versionExpiryDt:
+          type: string
     RankDetail:
       type: object
-      description: Detailed rank information
+      description: |-
+        Rank details with every published version of the rank.
+        Requirements are not included; use
+        /advancements/v2/ranks/{rankId}/requirements.
+      required:
+        - id
+        - name
+        - versions
       properties:
         id:
           type: integer
         name:
+          type: string
+        short:
+          type: string
+        reallyShort:
+          type: string
+        level:
+          type: integer
+        image:
           type: string
         programId:
           type: integer
         program:
           type: string
+        searchKeywords:
+          type: string
+        lds:
+          type: boolean
+        sku:
+          type: string
+          nullable: true
+        price:
+          type: number
+        priceLastUpdated:
+          type: string
+          nullable: true
+        scoutNet:
+          type: string
+        versions:
+          type: array
+          items:
+            $ref: "#/components/schemas/RankVersion"
+    RankVersion:
+      type: object
+      description: |-
+        One published version of a rank.
+      required:
+        - versionId
+        - version
+      properties:
+        versionId:
+          type: integer
         version:
           type: string
-        versionId:
-          type: integer
+        header:
+          type: string
+          nullable: true
+        footer:
+          type: string
+          nullable: true
+        adminNotes:
+          type: string
+          nullable: true
+        proofReadDate:
+          type: string
+          nullable: true
         active:
           type: boolean
-        imageUrl:
+        expiredDate:
           type: string
-        requirements:
-          type: array
-          items:
-            $ref: "#/components/schemas/RequirementItem"
+          nullable: true
+        disabledOnQuickEntry:
+          type: boolean
+        versionEffectiveDt:
+          type: string
+        versionExpiryDt:
+          type: string
+          nullable: true
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl400:
+          type: string
     RankRequirementsV2:
       type: object
-      description: Rank requirements (v2 format)
+      description: |-
+        Rank requirements (v2 format).
+      required:
+        - rankInformation
+        - requirements
       properties:
-        rankId:
-          type: integer
-        rankName:
-          type: string
-        versionId:
-          type: integer
+        rankInformation:
+          $ref: "#/components/schemas/RankInformationV2"
         requirements:
           type: array
           items:
             $ref: "#/components/schemas/RequirementItem"
+    RankInformationV2:
+      type: object
+      description: |-
+        The rank version that the requirements belong to. Apart from rankId,
+        numbers and booleans are returned as strings (e.g. "2", "True"), and
+        missing values are usually empty strings.
+      required:
+        - name
+        - rankId
+        - version
+      properties:
+        name:
+          type: string
+        rankId:
+          type: integer
+        version:
+          type: string
+        expiredDate:
+          type: string
+        versionEffectiveDt:
+          type: string
+        versionExpiryDt:
+          type: string
+        short:
+          type: string
+        reallyShort:
+          type: string
+        level:
+          type: string
+        image:
+          type: string
+        programId:
+          type: string
+        searchKeywords:
+          type: string
+        lds:
+          type: string
+        sku:
+          type: string
+        price:
+          type: string
+        priceLastUpdated:
+          type: string
+          nullable: true
+        scoutNet:
+          type: string
+        header:
+          type: string
+        footer:
+          type: string
+        adminNotes:
+          type: string
+        proofReadDate:
+          type: string
+        active:
+          type: string
+        disabledOnQuickEntry:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl400:
+          type: string
     RequirementItem:
       type: object
-      description: Individual requirement
+      description: |-
+        Individual requirement. The list is flat: nesting is expressed through
+        parentRequirementId. Most numbers and booleans are returned as strings,
+        with an empty string for missing values.
+      required:
+        - id
+        - versionId
+        - name
+      properties:
+        id:
+          type: string
+        versionId:
+          type: string
+        name:
+          type: string
+        short:
+          type: string
+        listNumber:
+          type: string
+        requirementNumber:
+          type: string
+        sortOrder:
+          type: string
+        footer:
+          type: string
+        childrenRequired:
+          type: string
+        required:
+          type: string
+        parentRequirementId:
+          type: string
+        videoExternalURLId:
+          type: string
+        previousRankRequired:
+          type: string
+        monthsSinceLastRankRequired:
+          type: string
+        eagleMBRequired:
+          type: string
+        totalMBRequired:
+          type: string
+        serviceHoursRequired:
+          type: string
+        disabledOnQuickEntry:
+          type: string
+        linkedAdventureId:
+          type: string
+        linkedAwardId:
+          type: string
+        electiveAdventure:
+          type: boolean
+        requiresSSElective:
+          type: boolean
+        linkedAdventure:
+          allOf:
+            - $ref: "#/components/schemas/LinkedAdventure"
+          description: Empty object when no adventure is linked.
+        linkedElectiveAdventures:
+          type: array
+          items:
+            $ref: "#/components/schemas/LinkedAdventure"
+        ssElectives:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShootingSportsElectiveSummary"
+    LinkedAdventure:
+      type: object
+      description: |-
+        Cub Scout adventure linked to a requirement.
       properties:
         id:
           type: integer
-        number:
+        name:
           type: string
-        text:
+        shortName:
           type: string
-        parentId:
-          type: integer
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl300:
+          type: string
+        expiryDt:
+          type: string
           nullable: true
-        children:
-          type: array
-          items:
-            $ref: "#/components/schemas/RequirementItem"
+    ShootingSportsElectiveSummary:
+      type: object
+      description: |-
+        Elective that can satisfy a requirement.
+      properties:
+        ssElectiveId:
+          type: integer
+        ssName:
+          type: string
+        imageUrl050:
+          type: string
+        imageUrl100:
+          type: string
+        imageUrl200:
+          type: string
+        imageUrl300:
+          type: string
+        imageUrl400:
+          type: string
     YouthRanksResponse:
       type: object
       description: Youth's rank progress

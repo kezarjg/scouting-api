@@ -1,0 +1,9 @@
+---
+quiet: true
+skip-check:
+  # Arrays need maxItems. We document someone else's API and don't know its
+  # limits, so any number here would be made up.
+  - CKV_OPENAPI_21
+  # Rejects "security: []", which is how OpenAPI marks an operation as public.
+  # Those endpoints really do work without a login.
+  - CKV_OPENAPI_5

@@ -1,0 +1,57 @@
+---
+name: Public API check
+
+on: # yamllint disable-line rule:truthy
+  push:
+    paths:
+      - api.scouting.org/openapi.yaml
+      - api.scouting.org-command.sh
+      - api.scouting.org-public-command.sh
+      - optic.yml
+      - package.json
+      - package-lock.json
+      - .github/workflows/openapi-public.yaml
+  pull_request:
+    paths:
+      - api.scouting.org/openapi.yaml
+      - api.scouting.org-command.sh
+      - api.scouting.org-public-command.sh
+      - optic.yml
+      - package.json
+      - package-lock.json
+      - .github/workflows/openapi-public.yaml
+  schedule:
+    # Weekly, to catch API changes that happen without a commit here
+    - cron: "23 5 * * 1"
+  workflow_dispatch: null
+
+permissions:
+  contents: read
+
+jobs:
+  public:
+    name: Public endpoints match the spec
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          pipx install httpie==3.2.4
+
+      # Uses no credentials. Do not add any: this repository's full test
+      # prints personal data from the unit roster.
+      - name: Compare live responses with the spec
+        run: npm run openapi-test:public
+        env:
+          OPTIC_TELEMETRY_LEVEL: "off"
