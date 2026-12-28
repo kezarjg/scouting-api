@@ -7,7 +7,9 @@ Describes authentication and authorization.
 There are two ways to obtain a JWT token:
 
 ### Automatic Method (Recommended)
+
 Use the `config.sh` script which automatically fetches the token:
+
 ```shell
 export SCOUT_USERNAME=<username>
 export SCOUT_PASSWORD=<password>
@@ -15,8 +17,10 @@ source config.sh
 ```
 
 ### Manual Method
+
 If you need to manually obtain a token:
-1. Log into Scoutbook or Internet Advancement
+
+1. Log into Scoutbook or [Internet Advancement](https://advancements.scouting.org)
 2. Open your browser's Web Developer Console
 3. Look at the Network tab and find a HTTP request to api.scouting.org
 4. Look at the request headers and find the Authorization header

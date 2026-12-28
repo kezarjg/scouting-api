@@ -24,7 +24,7 @@ This project documents the APIs using the [OpenAPI specification](https://spec.o
 
 ## Installation
 
-You will need [NodeJS](https://nodejs.org/) to validate the API. Otherwise, your favorite editor or OpenAPI tool will
+You will need [Node.js](https://nodejs.org/) to validate the API. Otherwise, your favorite editor or OpenAPI tool will
 do. Install the dependencies.
 
 ```shell
@@ -76,11 +76,11 @@ source config.sh
 Either way, [config.sh](config.sh) sets these environment variables:
 
 - `TOKEN`: JWT bearer token
-- `userId`: integer user id, used by `/advancements/youth/{userId}/*`
+- `userId`: integer user ID, used by `/advancements/youth/{userId}/*`
 - `personGuid`: GUID, used by `/persons/{personGuid}/*` and the organization routes
 
 These are three distinct identifiers and are **not** interchangeable. A
-GUID passed where an integer id is expected returns
+GUID passed where an integer ID is expected returns
 `400 expected type: Integer, found: String`.
 
 Some tests will fail if you do not set up authentication.
@@ -100,7 +100,8 @@ export YOUTH_USER_ID=<integer userId>          # per-youth advancement requests
 
 ### View the API documentation
 
-Point your favorite [OpenAPI](https://www.openapis.org) tool at the `openapi.yaml` file in the API's directory.
+Point your favorite [OpenAPI](https://www.openapis.org) tool at
+[api.scouting.org/openapi.yaml](api.scouting.org/openapi.yaml).
 
 ### Validate the API
 

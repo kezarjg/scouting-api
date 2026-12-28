@@ -17,6 +17,9 @@ externalDocs:
   url: https://github.com/mmarseglia/scouting-api
 servers:
   - url: https://api.scouting.org
+# Default for every operation; public ones override it with an empty list.
+security:
+  - BearerAuth: []
 tags:
   - name: advancements
     description: Everything about Advancement
@@ -48,18 +51,18 @@ paths:
       operationId: getRanks
       security: []
       parameters:
-        - $ref: '#/components/parameters/version'
-        - $ref: '#/components/parameters/id'
-        - $ref: '#/components/parameters/programId'
-        - $ref: '#/components/parameters/status'
+        - $ref: "#/components/parameters/version"
+        - $ref: "#/components/parameters/id"
+        - $ref: "#/components/parameters/programId"
+        - $ref: "#/components/parameters/status"
       responses:
-        '200':
+        "200":
           description: Successful operation
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Ranks'
-        '400':
+                $ref: "#/components/schemas/Ranks"
+        "400":
           description: Bad Request
           content:
             application/json; charset=UTF-8:
@@ -2648,7 +2651,8 @@ components:
           example: ""
         footer:
           type: string
-          example: "<strong>NOTES:</strong> The requirements for Scout, Tenderfoot, Second
+          example:
+            "<strong>NOTES:</strong> The requirements for Scout, Tenderfoot, Second
             Class, and First Class ranks may be worked on simultaneously;
             however, these ranks must be earned in sequence.<br><br/>
 
@@ -2666,7 +2670,8 @@ components:
             Scoutmaster in consultation with your parent or guardian."
         header:
           type: string
-          example: "All requirements for the Scout rank must be completed as a member of a
+          example:
+            "All requirements for the Scout rank must be completed as a member of a
             troop or as a Lone Scout. If you have already completed these
             requirements as part of the Webelos Scouting Adventure, simply
             demonstrate your knowledge or skills to your Scoutmaster or other
