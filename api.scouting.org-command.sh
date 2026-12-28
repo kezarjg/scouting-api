@@ -43,6 +43,22 @@ OPTS="--ignore-stdin"
 ## rank requirements
 "$CMD" "$OPTS" "$OPTIC_PROXY"/advancements/ranks/1/requirements
 
+## public catalogs (no authentication)
+"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/awards"
+"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/adventures"
+"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/meritBadges"
+"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/ssElectives"
+
+## v2 rank details and requirements. Rank 1 is Scout; the others cover fields
+## it leaves empty: Tiger (8) has adventures, Ordinary (16) has electives.
+for rank_id in 1 8 16; do
+  "$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/v2/ranks/${rank_id}"
+  "$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/v2/ranks/${rank_id}/requirements"
+done
+
+## unknown rank -> 404
+"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/v2/ranks/99999"
+
 # advancements/youth
 # The two requests below previously carried a trailing slash. Optic matches
 # paths literally, so "/advancements/youth/123457890/" did not match the
@@ -121,6 +137,12 @@ if [ -n "${ORG_GUID:-}" ]; then
 
   ## key 3 leaders
   "$CMD" "$OPTS" "${OPTIC_PROXY}/organizations/v2/${ORG_GUID}/key3" "Authorization: Bearer ${TOKEN}"
+
+  # --- dashboards ---------------------------------------------------------
+  for dashboard in renewalDashboard unitActivitiesDashboard unitAdvancementDashboard \
+    unitRenewalStatusDashboard youthMembershipDashboard; do
+    "$CMD" "$OPTS" "${OPTIC_PROXY}/organizations/v2/${ORG_GUID}/${dashboard}" "Authorization: Bearer ${TOKEN}"
+  done
 else
   echo "ORG_GUID not set - skipping unit roster requests." >&2
 fi
