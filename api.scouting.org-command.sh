@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Public requests come first because they need no login. PUBLIC_ONLY=1 stops
+# after them, which is how CI runs this without credentials.
+public_status=0
+bash "$SCRIPT_DIR/api.scouting.org-public-command.sh" || public_status=$?
+if [ -n "${PUBLIC_ONLY:-}" ]; then
+    exit "$public_status"
+fi
+
 # Bootstrap authentication. Order matters: load .env and mint a token FIRST, then verify.
 # (The previous version tested $TOKEN before sourcing config.sh, so it could never
 # bootstrap itself and always failed when invoked by `optic capture`.)
 
 # Credentials come from .env (gitignored) unless already exported.
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if [ -z "${SCOUT_USERNAME:-}" ] || [ -z "${SCOUT_PASSWORD:-}" ]; then
     if [ -f "$SCRIPT_DIR/.env" ]; then
         set -a
@@ -33,32 +42,6 @@ fi
 CMD="http"
 OPTS="--ignore-stdin"
  
-# advancements/ranks
-## get all ranks as a JSON object
-"$CMD" "$OPTS" "$OPTIC_PROXY"/advancements/ranks
-
-## ranks invalid parameter
-"$CMD" "$OPTS" "$OPTIC_PROXY"/advancements/ranks\?foo
-
-## rank requirements
-"$CMD" "$OPTS" "$OPTIC_PROXY"/advancements/ranks/1/requirements
-
-## public catalogs (no authentication)
-"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/awards"
-"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/adventures"
-"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/meritBadges"
-"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/ssElectives"
-
-## v2 rank details and requirements. Rank 1 is Scout; the others cover fields
-## it leaves empty: Tiger (8) has adventures, Ordinary (16) has electives.
-for rank_id in 1 8 16; do
-  "$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/v2/ranks/${rank_id}"
-  "$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/v2/ranks/${rank_id}/requirements"
-done
-
-## unknown rank -> 404
-"$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/v2/ranks/99999"
-
 # advancements/youth
 # The two requests below previously carried a trailing slash. Optic matches
 # paths literally, so "/advancements/youth/123457890/" did not match the
@@ -81,10 +64,6 @@ done
 
 ## leadership history
 "$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/youth/${userId}/leadershipPositionHistory" "Authorization: Bearer ${TOKEN}"
-
-# data lookups
-## get all countries as a JSON object
-"$CMD" "$OPTS" "$OPTIC_PROXY"/lookups/address/countries
 
 
 # ============================================================
@@ -169,3 +148,6 @@ fi
 
 ## passing a personGuid where an integer is expected -> 400
 "$CMD" "$OPTS" "${OPTIC_PROXY}/advancements/v2/youth/${personGuid}/ranks" "Authorization: Bearer ${TOKEN}"
+
+# Optic only notices a failed request script through its exit status.
+exit "$public_status"

@@ -110,6 +110,18 @@ The tests are run using [Optic](https://www.useoptic.com). The test checks the A
 npm run openapi-test
 ```
 
+To check only the endpoints that need no login, run:
+
+```shell
+npm run openapi-test:public
+```
+
+GitHub Actions runs this public check when the spec or the request scripts
+change, and once a week to catch changes in the API. It uses no credentials.
+Add public requests to
+[api.scouting.org-public-command.sh](api.scouting.org-public-command.sh) with
+the status you expect.
+
 ### Update the OpenAPI Specification
 
 1. Write the test case in the test file [api.scouting.org-command.sh](api.scouting.org-command.sh).

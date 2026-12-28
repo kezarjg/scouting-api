@@ -15,6 +15,9 @@ npm install
 # Test API against OpenAPI spec
 npm run openapi-test
 
+# Test only the endpoints that need no login (this is what CI runs)
+npm run openapi-test:public
+
 # Update spec with captured traffic (interactive mode)
 npm run openapi-update
 
@@ -37,6 +40,10 @@ export YOUTH_USER_ID=<integer userId>
 
 - **api.scouting.org/openapi.yaml** - Main OpenAPI 3.0.3 specification
 - **api.scouting.org-command.sh** - Test request definitions using HTTPie syntax
+- **api.scouting.org-public-command.sh** - Requests that need no login,
+  each with its expected status. Run first by the script above
+- **.github/workflows/openapi-public.yaml** - CI job for the public
+  requests. Never add credentials: responses could reach the logs
 - **config.sh** - Authentication script. Logs in against
   `auth.scouting.org` (NOT `my.scouting.org`, which now returns 503 for
   all `/api/*`) and exports `TOKEN`, `userId` and `personGuid`
@@ -47,7 +54,8 @@ export YOUTH_USER_ID=<integer userId>
 
 ## Workflow for Adding New Endpoints
 
-1. Add test request in `api.scouting.org-command.sh`
+1. Add test request in `api.scouting.org-command.sh`, or in
+   `api.scouting.org-public-command.sh` if it needs no login
 2. Run `npm run openapi-test` to validate
 3. Run `npm run openapi-update` to interactively document new endpoints
 4. Verify with `npm run openapi-test`
